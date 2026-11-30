@@ -1,0 +1,484 @@
+.site-chat-widget {
+  position: fixed;
+  z-index: 9000;
+  right: 22px;
+  bottom: 22px;
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.site-chat-launcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  min-height: 52px;
+  padding: 0;
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  border-radius: 50%;
+  background: #8b1d1d;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+  animation: launcherGentleBreathe 4.5s ease-in-out infinite;
+}
+
+.site-chat-launcher svg {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: launcherWiggle 4.5s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+
+/* TẠM DỪNG ANIMATION CHU KỲ KHI NGƯỜI DÙNG TƯƠNG TÁC RÊ CHUỘT */
+.site-chat-launcher:hover {
+  animation: none;
+  background: #a12323;
+  transform: translateY(-2px) scale(1.07);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.site-chat-launcher:hover svg {
+  animation: none;
+  transform: scale(1.12);
+}
+
+/* HIỆU ỨNG NHẤN NẢY VẬT LÝ KHI CLICK */
+.site-chat-launcher:active {
+  animation: none;
+  transform: translateY(1px) scale(0.94);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.site-chat-launcher:active svg {
+  animation: none;
+  transform: scale(0.92);
+}
+
+/* TRẠNG THÁI PANEL ĐANG MỞ */
+.site-chat-launcher.is-open {
+  animation: none;
+  width: 52px;
+  height: 52px;
+  min-height: 52px;
+  padding: 0;
+  background: #292524;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.site-chat-launcher.is-open svg {
+  animation: none;
+  transform: rotate(90deg);
+}
+
+.site-chat-launcher.is-open:hover {
+  background: #1c1917;
+  transform: scale(1.05);
+}
+
+.site-chat-launcher.is-open:active {
+  transform: scale(0.95);
+}
+
+/* KEYFRAMES: NHỊP THỞ ÊM DỊU VẬT LÝ (KHÔNG PHÁT SÁNG LÓA) */
+@keyframes launcherGentleBreathe {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.19);
+  }
+}
+
+/* KEYFRAMES: RUNG NHẸ BIỂU TƯỢNG ĐỊNH KỲ */
+@keyframes launcherWiggle {
+  0%, 78%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  82% {
+    transform: rotate(-10deg) scale(1.06);
+  }
+  86% {
+    transform: rotate(10deg) scale(1.06);
+  }
+  90% {
+    transform: rotate(-7deg) scale(1.04);
+  }
+  94% {
+    transform: rotate(7deg) scale(1.04);
+  }
+  98% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+/* KHUNG PANEL CHAT */
+.site-chat-panel {
+  position: absolute;
+  right: 0;
+  bottom: 66px;
+  display: flex;
+  flex-direction: column;
+  width: min(370px, calc(100vw - 32px));
+  height: min(530px, calc(100dvh - 100px));
+  overflow: hidden;
+  border: 1px solid rgba(220, 210, 195, 0.9);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 20px 45px -10px rgba(41, 24, 13, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+  transform-origin: bottom right;
+  will-change: transform, opacity;
+}
+
+.site-chat-panel.is-entering {
+  animation: chatPanelEnter 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.site-chat-panel.is-closing {
+  animation: chatPanelExit 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes chatPanelEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes chatPanelExit {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+}
+
+/* KHỐI ĐĂNG NHẬP */
+.site-chat-login {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  background: #fdfbf7;
+  text-align: center;
+}
+
+.site-chat-login svg {
+  color: #8b1d1d;
+  filter: drop-shadow(0 4px 10px rgba(139, 29, 29, 0.15));
+}
+
+.site-chat-login p {
+  margin: 16px 0 22px;
+  color: #57534e;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.site-chat-login button {
+  border: 0;
+  border-radius: 10px;
+  background: #8b1d1d;
+  color: white;
+  padding: 10px 20px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(139, 29, 29, 0.25);
+  transition: background 0.18s;
+}
+
+.site-chat-login button:hover {
+  background: #a12323;
+}
+
+/* DANH SÁCH TIN NHẮN */
+.site-chat-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 18px 14px;
+  background: #faf7f2;
+}
+
+.site-chat-empty-wrap {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 270px;
+  padding: 24px 12px;
+  text-align: center;
+}
+
+.site-chat-empty-icon {
+  font-size: 32px;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.site-chat-empty {
+  margin: 0;
+  color: #78716c;
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 450;
+}
+
+/* THÔNG BÁO LỖI / TRẠNG THÁI */
+.site-chat-error-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  background: #fef2f2;
+  border-top: 1px solid #fee2e2;
+  border-bottom: 1px solid #fee2e2;
+  color: #b91c1c;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.site-chat-error-bar span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-chat-error-bar button {
+  border: 0;
+  background: transparent;
+  color: #991b1b;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+/* BONG BÓNG TIN NHẮN */
+.site-chat-message {
+  display: grid;
+  gap: 4px;
+  width: fit-content;
+  max-width: 82%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  box-shadow: 0 2px 6px rgba(40, 30, 20, 0.05);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.site-chat-message.is-customer {
+  align-self: flex-end;
+  border-bottom-right-radius: 3px;
+  background: linear-gradient(135deg, #8b1d1d, #9f2424);
+  color: #ffffff;
+}
+
+.site-chat-message.is-customer > span {
+  color: #fde68a;
+}
+
+.site-chat-message.is-admin {
+  align-self: flex-start;
+  border: 1px solid #e7dfd5;
+  border-bottom-left-radius: 3px;
+  background: #ffffff;
+  color: #1e293b;
+}
+
+.site-chat-message > span {
+  font-size: 10.5px;
+  font-weight: 700;
+  opacity: 0.82;
+}
+
+.site-chat-message p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.site-chat-message time {
+  justify-self: end;
+  font-size: 9.5px;
+  opacity: 0.65;
+  margin-top: 2px;
+}
+
+/* KHỐI NHẬP TIN NHẮN (COMPOSE) */
+.site-chat-compose {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid #eee7dc;
+  background: #ffffff;
+}
+
+.site-chat-compose textarea {
+  flex: 1;
+  height: 38px;
+  min-height: 38px;
+  max-height: 38px;
+  box-sizing: border-box;
+  resize: none;
+  border: 1px solid #e2dcd2;
+  border-radius: 9px;
+  outline: none;
+  padding: 9px 11px;
+  color: #1e293b;
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  background: #faf8f5;
+  transition: all 0.18s ease;
+}
+
+.site-chat-compose textarea:focus {
+  background: #ffffff;
+  border-color: #8b1d1d;
+  box-shadow: 0 0 0 2px rgba(139, 29, 29, 0.1);
+}
+
+.site-chat-compose button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  flex: 0 0 38px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 9px;
+  background: #8b1d1d;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(139, 29, 29, 0.2);
+}
+
+.site-chat-compose button:hover:not(:disabled) {
+  background: #a12323;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(139, 29, 29, 0.3);
+}
+
+.site-chat-compose button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  background: #a8a29e;
+  box-shadow: none;
+  transform: none;
+}
+
+/* INBOX QUẢN TRỊ VIÊN */
+.site-chat-inbox {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow-y: auto;
+  background: #fff;
+}
+
+.site-chat-inbox > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 62px;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 1px solid #f0eae1;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.site-chat-inbox > button:hover {
+  background: #faf6f0;
+}
+
+.site-chat-inbox > button > span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.site-chat-inbox strong {
+  color: #292524;
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-chat-inbox small {
+  color: #78716c;
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-chat-inbox b {
+  display: grid;
+  min-width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 50%;
+  background: #8b1d1d;
+  color: white;
+  font-size: 10px;
+}
+
+.site-chat-back {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 0;
+  border-bottom: 1px solid #eee7dc;
+  background: #fdfbf7;
+  color: #8b1d1d;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* RESPONSIVE DI ĐỘNG */
+@media (max-width: 520px) {
+  .site-chat-widget {
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+  .site-chat-panel {
+    bottom: 64px;
+    width: calc(100vw - 28px);
+    height: min(490px, calc(100dvh - 90px));
+    border-radius: 16px;
+  }
+  .site-chat-launcher {
+    width: 48px;
+    height: 48px;
+    min-height: 48px;
+  }
+}

@@ -1,0 +1,7 @@
+/.env
+/backend/.env
+/backend/src/data/
+/frontend/node_modules/
+/security/keys-and-secrets/
+/.agent/
+/releases/dist/
