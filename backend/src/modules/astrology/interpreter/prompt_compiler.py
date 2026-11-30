@@ -736,3 +736,8 @@ Hãy thực hiện bài luận văn podcast theo phong cách Spoken-Written Hybr
             meta["transits_str"] = m_tr.group(1).strip()
 
         return meta
+
+    @staticmethod
+    def parse_chart_metadata(markdown_ai: str) -> Dict[str, Any]:
+        """Backward-compatible alias used by the streaming interpreter path."""
+        return PromptCompiler.extract_metadata_from_markdown(markdown_ai)
